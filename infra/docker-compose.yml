@@ -1,0 +1,41 @@
+# Local infrastructure for The Panel.
+# Postgres arrives in S17 (Phase 3); Chroma in S28 (Phase 5).
+# Nothing here is needed for the Foundation Drills (S1–S14).
+#
+#   docker compose -f infra/docker-compose.yml up -d postgres
+#   docker compose -f infra/docker-compose.yml up -d chroma
+#
+# Credentials below are LOCAL DEV ONLY and match DATABASE_URL in .env.example.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: panel-postgres
+    environment:
+      POSTGRES_USER: panel
+      POSTGRES_PASSWORD: panel
+      POSTGRES_DB: panel
+    ports:
+      - "5432:5432"
+    volumes:
+      - panel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U panel -d panel"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: panel-chroma
+    ports:
+      - "8001:8000"
+    volumes:
+      - panel_chroma:/chroma/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+
+volumes:
+  panel_pgdata:
+  panel_chroma:

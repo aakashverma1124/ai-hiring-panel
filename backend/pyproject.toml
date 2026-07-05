@@ -1,0 +1,36 @@
+[project]
+name = "panel-backend"
+version = "0.1.0"
+description = "The AI Hiring Panel — FastAPI backend (built from S15 onward)."
+requires-python = ">=3.12"
+# Runtime deps are added per-session (fastapi/pydantic from S15, sqlmodel from S17, ...).
+dependencies = []
+
+# No [build-system]: this is an application project, not a distributable package,
+# so uv manages the virtualenv without trying to build/install the project itself.
+
+[dependency-groups]
+dev = [
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "pytest>=8.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+# Sensible teaching defaults: pycodestyle, pyflakes, isort, bugbear, pyupgrade.
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

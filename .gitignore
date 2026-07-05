@@ -1,0 +1,53 @@
+# ---- Secrets ----
+.env
+.env.local
+.env.*.local
+*.pem
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# ---- uv ----
+# NOTE: uv.lock IS committed (reproducible builds). Only ignore caches.
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# ---- Data / models / vector stores ----
+*.sqlite
+*.sqlite3
+*.db
+chroma/
+.chroma/
+data/local/
+models/
+*.gguf
+
+# ---- Editors / OS ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ---- Logs ----
+logs/
+*.log

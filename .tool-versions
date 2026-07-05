@@ -1,0 +1,4 @@
+# asdf / mise tool pins for this course.
+# Backend is managed with uv (see .python-version); Node drives the Next.js frontend.
+python 3.12.4
+nodejs 20.11.1
