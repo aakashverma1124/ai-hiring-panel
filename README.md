@@ -79,7 +79,7 @@ Legend — **What it adds to The Panel**: 🧩 = permanent flagship layer, 🧪 
 
 | # | Phase | Title | Branch | What it adds to The Panel | Docs |
 |---|-------|-------|--------|---------------------------|------|
-| S1 | 1 | Python & OOP quick revision I | `session/S01-python-oop-revision` | 🧪 Drill — OOP warm-up (sketches the persona model) | [S01](./docs/sessions/S01-python-oop-revision.md) |
+| S1 ✅ | 1 | Python & OOP quick revision I | `session/S01-python-oop-revision` | 🧪 Drill — OOP warm-up (sketches the persona model) | [S01](./docs/sessions/S01-python-oop-revision.md) |
 | S2 | 1 | Python & OOP revision II + Streamlit hello-world | `session/S02-python-oop-streamlit` | 🧪 Drill | _tbd_ |
 | S3 | 1 | How LLMs work (tokens, embeddings, context windows) | `session/S03-how-llms-work` | 🧪 Drill | _tbd_ |
 | S4 | 1 | Tour of frontier models | `session/S04-frontier-models-tour` | 🧪 Drill | _tbd_ |
